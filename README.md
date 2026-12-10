@@ -6,6 +6,44 @@
 Files: `lua/config/keymaps.lua` (global), `lua/config/major_mode.lua` (SPC m), `lua/plugins/spacemacs.lua` (re-homing LazyVim keys).
 Languages: Go, Python, TypeScript/JS, Terraform, JSON, YAML (see `lua/config/lazy.lua`).
 
+## Installation
+
+### Quick install (macOS, Debian/Ubuntu, Fedora, Arch)
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Schadix/nvim-config/main/install.sh | bash
+```
+
+The script installs the dependencies below, backs up an existing `~/.config/nvim` to `~/.config/nvim.bak.<timestamp>`, clones this repo and installs the plugins. It may ask for your `sudo` password on Linux.
+Read [`install.sh`](install.sh) first if you like. Options (pass with `bash -s -- <option>`): `--minimal` (Neovim essentials only, no language toolchains), `--dry-run` (print actions only).
+
+### Manual install
+
+```sh
+mv ~/.config/nvim ~/.config/nvim.bak   # optional: keep your old config
+git clone https://github.com/Schadix/nvim-config.git ~/.config/nvim
+nvim
+```
+
+Plugins install automatically on first launch; Mason then installs language servers, formatters and the tree-sitter CLI in the background.
+
+### Dependencies
+
+| Needed for | Tools |
+|------------|-------|
+| Neovim itself | [Neovim](https://neovim.io) >= 0.11.2 (built with LuaJIT), `git`, a C compiler + `make` (tree-sitter parsers), `curl`, `unzip`, `tar`, `gzip` (Mason) |
+| Search / git UI | `ripgrep`, `fd`, `fzf`, `lazygit` (`SPC g s`) |
+| Clipboard (Linux) | `xclip` or `wl-clipboard` |
+| Icons | a [Nerd Font](https://www.nerdfonts.com) set in your terminal |
+| Go | `go` (gopls, delve, golangci-lint come via Mason); `gotests` for `SPC m t g` |
+| TypeScript/JS | `node` + `npm` |
+| Python | `python3` with `pip` and `venv` |
+| JSON | `jq` (formatter) |
+| Terraform | `terraform`, `tflint` (for `SPC m x ...`; install yourself, the script doesn't) |
+| Rego | `opa` (formatter) |
+
+Distro packages for Go and Node can be too old for the Mason-installed tools. If so, use `--minimal` and install the toolchains with your preferred version manager.
+
 | Key | Meaning |
 |-----|---------|
 | `SPC SPC` | M-x (commands) |
@@ -49,4 +87,4 @@ Python: `c c` run buffer, `s i` REPL, `V a` select virtualenv. TS/JS: `r a` add 
 ## Differences from Spacemacs worth knowing
 - Vim has no `SPC w u` (winner-undo), `SPC n` (narrow) or `SPC k` (lisp); those prefixes are unused.
 - LazyVim's own `SPC c`, `SPC u` (ui toggles), `SPC d` (debug), `SPC s*` extras still exist next to the Spacemacs ones.
-- Re-run `bash ~/.config/nvim/setup-deps.sh` after a fresh machine/user (needs sudo).
+- Re-run `bash ~/.config/nvim/install.sh` on a fresh machine/user to (re)install the dependencies.
