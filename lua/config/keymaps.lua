@@ -179,8 +179,12 @@ end, "Reload keymaps")
 ------------------------------------------------------------------------------
 -- g: git (magit -> lazygit)
 ------------------------------------------------------------------------------
-map("gs", function() Snacks.lazygit({ cwd = LazyVim.root.git() }) end, "Git status (lazygit)")
-map("gm", function() Snacks.lazygit({ cwd = LazyVim.root.git() }) end, "Git dispatch (lazygit)")
+-- lazygit via config/worktree.lua: a worktree or branch switch inside lazygit is followed on quit
+local function lazygit(opts) require("config.worktree").lazygit(opts) end
+map("gg", function() lazygit({ cwd = LazyVim.root.git() }) end, "Lazygit (Root Dir)")
+map("gG", function() lazygit() end, "Lazygit (cwd)")
+map("gs", function() lazygit({ cwd = LazyVim.root.git() }) end, "Git status (lazygit)")
+map("gm", function() lazygit({ cwd = LazyVim.root.git() }) end, "Git dispatch (lazygit)")
 map("gb", function() require("gitsigns").blame() end, "Git blame (buffer)")
 map("gt", function() Snacks.picker.git_log_file() end, "Git time machine (file history)")
 map("gfh", function() Snacks.picker.git_log_file() end, "File history")
