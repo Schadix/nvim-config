@@ -4,7 +4,8 @@
 --   Files Filter  one glob per line: *.go   *.{tf,tfvars}   !*_test.go   !vendor/**
 --   Flags         any ripgrep flag; the toggles below edit this field
 --
--- Open: SPC s r (word under cursor / selection), SPC s R (same, current file type only),
+-- Open: SPC s r (word under cursor / selection), SPC s F (same, current file type only;
+-- SPC s R stays LazyVim's "resume picker"),
 -- SPC * (asks for extensions first, searches the project root). Code: config/search.lua.
 --
 -- In the panel, Spacemacs style: every key works with "," and with "SPC m" (normal mode).
@@ -49,7 +50,7 @@ return {
     keys = {
       { "<leader>sr", open, mode = { "n", "x" }, desc = "Search project (VSCode-like)" },
       {
-        "<leader>sR",
+        "<leader>sF",
         function()
           local ext = vim.bo.buftype == "" and vim.fn.expand("%:e") or ""
           open({ filesFilter = ext ~= "" and { "*." .. ext } or nil })

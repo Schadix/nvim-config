@@ -28,13 +28,20 @@ function M.open(opts)
   end
 end
 
+-- The project root as "paths" prefill, only when it differs from the working directory: an empty
+-- field makes ripgrep search the cwd at search time, so an open panel follows a worktree switch.
+local function root_paths()
+  local root = LazyVim.root()
+  return vim.fs.normalize(root) ~= vim.fs.normalize(vim.uv.cwd()) and root or nil
+end
+
 -- Asks for file extensions first (pre-filled with the usual ones), then opens the panel on the
 -- project root with them as files filter; empty input searches all files.
 function M.by_extensions()
   local visual = vim.fn.mode():find("[vV\22]") ~= nil
   if visual then
     -- vim.ui.input leaves visual mode: open directly, the filter can be typed in the panel
-    return M.open({ paths = LazyVim.root() })
+    return M.open({ paths = root_paths() })
   end
   vim.ui.input({ prompt = "Extensions (space separated, empty = all): ", default = "tf tfvars yaml go py" }, function(input)
     if input == nil then
@@ -47,7 +54,7 @@ function M.by_extensions()
     if #filter > 0 then
       vim.list_extend(filter, { "!**/node_modules/**", "!**/venv/**", "!**/__pycache__/**" })
     end
-    M.open({ filesFilter = filter, paths = LazyVim.root() })
+    M.open({ filesFilter = filter, paths = root_paths() })
   end)
 end
 
