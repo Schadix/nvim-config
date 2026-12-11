@@ -47,37 +47,9 @@ map("<space>", function() Snacks.picker.commands() end, "M-x (commands)")
 map("<tab>", "<cmd>e #<cr>", "Last buffer")
 map("'", function() Snacks.terminal(nil, { cwd = root() }) end, "Open shell")
 map("!", ":!", "Shell command")
--- Fuzzy-search every line of the project's text files: rg emits all non-empty lines
--- once, the picker fuzzy-filters them, seeded with the word at point. Prompts for file
--- extensions first (pre-filled with the usual ones) so rg only has to read matching files.
--- Hidden dirs (.git, .venv, ...) are skipped; explicit globs bypass .gitignore; empty
--- input searches all files.
-local function fuzzy_project_search()
-  local visual = Snacks.picker.util.visual()
-  local word = visual and visual.text or vim.fn.expand("<cword>")
-  vim.ui.input({ prompt = "Extensions (space separated, empty = all): ", default = "tf tfvars yaml go py" }, function(input)
-    if input == nil then
-      return
-    end
-    local glob = {}
-    for ext in input:gmatch("[^%s,]+") do
-      glob[#glob + 1] = "*." .. ext:gsub("^[%*%.]+", "")
-    end
-    Snacks.picker.grep({
-      cwd = root(),
-      title = "Fuzzy project search" .. (#glob > 0 and (" [" .. table.concat(glob, " ") .. "]") or ""),
-      live = false,
-      regex = true,
-      search = ".",
-      pattern = word,
-      glob = #glob > 0 and glob or nil,
-      hidden = false,
-      exclude = { "node_modules", "venv", "__pycache__" },
-      args = { "--max-filesize=1M" },
-    })
-  end)
-end
-map("*", fuzzy_project_search, "Fuzzy search project (symbol at point)", { "n", "x" })
+-- Project search: asks for file extensions (pre-filled with the usual ones), then opens the
+-- grug-far panel on the project root, seeded with the word at point (config/search.lua)
+map("*", function() require("config.search").by_extensions() end, "Search project by extensions (symbol at point)", { "n", "x" })
 vim.keymap.set({ "n", "x" }, "<leader>;", "gc", { remap = true, desc = "Comment (operator)" })
 map("0", focus_explorer, "Focus file tree")
 for i = 1, 9 do
