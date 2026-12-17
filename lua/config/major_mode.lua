@@ -225,6 +225,16 @@ local function ts_maps(buf)
 end
 
 ------------------------------------------------------------------------------
+-- Markdown
+------------------------------------------------------------------------------
+local function markdown_maps(buf)
+  bgroup(buf, "c", "preview")
+  bgroup(buf, "t", "toggle")
+  bmap(buf, "n", "cp", "<cmd>MarkdownPreviewToggle<cr>", "Toggle browser preview")
+  bmap(buf, "n", "tr", "<cmd>RenderMarkdown toggle<cr>", "Toggle inline rendering")
+end
+
+------------------------------------------------------------------------------
 local function ft(patterns, fn)
   vim.api.nvim_create_autocmd("FileType", {
     group = aug,
@@ -241,5 +251,6 @@ ft({ "go", "gomod", "gowork" }, go_maps)
 ft({ "terraform", "terraform-vars", "hcl" }, terraform_maps)
 ft("python", python_maps)
 ft({ "typescript", "typescriptreact", "javascript", "javascriptreact" }, ts_maps)
+ft("markdown", markdown_maps)
 
 return M
